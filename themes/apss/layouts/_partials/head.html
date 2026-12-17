@@ -6,4 +6,7 @@
 <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
 <meta name="description" content="{{ site.Params.description }}">
 <link rel="icon" href="{{ "img/alpha.png" | relURL }}">
-<link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+{{- /* Fingerprinted file names change whenever the file changes, so browsers never use a stale copy. */}}
+{{- with resources.Get "css/site.css" | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{- end }}
