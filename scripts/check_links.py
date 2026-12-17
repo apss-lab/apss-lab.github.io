@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Check that every internal link and asset reference in the built site resolves to a file.
 
-Usage: python scripts/check_links.py [build directory, default: public]
+Usage: python scripts/check_links.py [build directory, default: public] [base path, e.g. /group-website]
+The base path is the URL prefix the site is served under; it is removed from root-relative links.
 External links are not fetched; checking them would make the build depend on other sites.
 """
 import os
@@ -10,6 +11,7 @@ import sys
 from urllib.parse import unquote, urlparse
 
 SITE = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else 'public')
+BASE = '/' + (sys.argv[2] if len(sys.argv) > 2 else '').strip('/')
 REF = re.compile(r'''(?:href|src)=(?:"([^"]*)"|'([^']*)'|([^\s>"']+))''')
 problems = []
 checked = 0
@@ -26,6 +28,8 @@ for dirpath, _, names in os.walk(SITE):
             if u.scheme or u.netloc or url.startswith(('#', 'mailto:', 'data:')):
                 continue
             path = unquote(u.path)
+            if BASE != '/' and (path == BASE or path.startswith(BASE + '/')):
+                path = path[len(BASE):] or '/'
             if not path:
                 continue
             target = os.path.join(SITE, path.lstrip('/')) if path.startswith('/') else os.path.join(dirpath, path)
