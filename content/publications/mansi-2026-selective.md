@@ -8,7 +8,7 @@ authors:
 venue: "CCS '26"
 year: 2026
 type: conference
-topics: [genai, adv]
+topics: [xai, genai, adv]
 links:
   pdf: "https://soteris.github.io/publications/mansiCCS26.pdf"
   preprint: "https://arxiv.org/abs/2602.07919"

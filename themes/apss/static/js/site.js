@@ -66,7 +66,8 @@
     if (map) {
       var LW = 808, LH = 560;
       var cent = {};
-      T.forEach(function (t) { cent[t.key] = [t.x / 100 * LW, t.y / 100 * LH]; });
+      var halfW = {};
+      T.forEach(function (t) { cent[t.key] = [t.x / 100 * LW, t.y / 100 * LH]; halfW[t.key] = 34 + 3.4 * t.name.length; });
       var groups = {};
       var pos = P.map(function (p) {
         var key = p.tp.join(' ');
@@ -91,8 +92,9 @@
             if (d < 30) { fx += dx / d * (30 - d) * 0.5; fy += dy / d * (30 - d) * 0.5; }
           }
           Object.keys(cent).forEach(function (k) {
+            // Keep points clear of each topic label; the clear zone grows with the label's length.
             var ddx = ax - cent[k][0], ddy = ay - cent[k][1];
-            if (Math.abs(ddx) < 102 && Math.abs(ddy) < 34) { fy += (ddy >= 0 ? 1 : -1) * 4; }
+            if (Math.abs(ddx) < halfW[k] && Math.abs(ddy) < 34) { fy += (ddy >= 0 ? 1 : -1) * 4; }
           });
           pos[a][0] = Math.min(LW - 14, Math.max(14, ax + fx));
           pos[a][1] = Math.min(LH - 14, Math.max(14, ay + fy));
@@ -195,7 +197,11 @@
           panel.appendChild(el('h3', null, t.name));
           if (t.description) { panel.appendChild(el('p', 'muted small', t.description)); }
           var list = el('ul');
-          P.filter(function (p) { return p.tp.indexOf(t.key) >= 0; }).slice(-6).reverse().forEach(function (p) { list.appendChild(paperItem(p)); });
+          var pinned = t.pinned || [];
+          var inTopic = P.filter(function (p) { return p.tp.indexOf(t.key) >= 0; });
+          var first = pinned.map(function (s) { return inTopic.filter(function (p) { return p.s === s; })[0]; }).filter(Boolean);
+          var rest = inTopic.filter(function (p) { return pinned.indexOf(p.s) < 0; }).reverse();
+          first.concat(rest).slice(0, 6).forEach(function (p) { list.appendChild(paperItem(p)); });
           panel.appendChild(list);
           var all = el('a', null, 'All ' + t.n + ' papers in Publications →');
           all.href = DATA.pubsUrl + '#topic-' + t.key;

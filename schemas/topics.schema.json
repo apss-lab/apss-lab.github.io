@@ -16,7 +16,8 @@
           "kind": { "enum": ["ml", "systems", "human"] },
           "x": { "type": "number", "minimum": 5, "maximum": 95 },
           "y": { "type": "number", "minimum": 5, "maximum": 95 },
-          "description": { "type": "string" }
+          "description": { "type": "string" },
+          "pinned": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } }
         }
       }
     }

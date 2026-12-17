@@ -126,6 +126,17 @@ for p in files('publications', r'^content/publications/[^/]+\.md$'):
         if isinstance(a, str) and a not in names and a.casefold() in folded:
             error(p, f'author "{a}" differs only in letter case from "{folded[a.casefold()]}"; use the exact spelling')
 
+# Pinned papers must exist and belong to the topic
+for t in topics_data.get('topics', []):
+    for s in t.get('pinned') or []:
+        p = os.path.join(ROOT, 'content', 'publications', s + '.md')
+        if not os.path.exists(p):
+            error(topics_path, f'topic "{t.get("key")}": pinned paper "{s}" has no file content/publications/{s}.md')
+        else:
+            d = front_matter(p) or {}
+            if t.get('key') not in (d.get('topics') or []):
+                error(topics_path, f'topic "{t.get("key")}": pinned paper "{s}" does not list this topic')
+
 # News
 news_v = schema('news.schema.json')
 for p in files('news', r'^content/news/[^/]+\.md$'):

@@ -2,6 +2,8 @@
 # kind: ml (ML & AI), systems (Computer Systems) or human (Human Factors).
 # x, y: position on the map in percent. Security is the top edge, Privacy the right,
 # Safety the bottom and Performance & Reliability the left.
+# pinned (optional): publication file names, without .md, listed first in the topic's panel
+# on the home page, in the order given. Other papers follow, most recent first.
 topics:
 - key: auth
   name: "Access Control & Identity"
@@ -45,6 +47,7 @@ topics:
   x: 48
   y: 62
   description: ""
+  pinned: [mansi-2026-selective]
 - key: adv
   name: "Adversarial ML"
   kind: ml
