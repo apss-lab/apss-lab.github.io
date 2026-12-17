@@ -78,6 +78,14 @@ start: "2027-10-01" # optional; a future date shows "Incoming PhD student (Octob
 ---
 ```
 
+Optional links, shown under the person's name on the People page:
+
+```yaml
+website: "https://..."
+linkedin: "https://www.linkedin.com/in/..."
+scholar: "https://scholar.google.com/citations?user=..."
+```
+
 Add a square portrait as `photo.jpg` in the same folder (at least 400 × 400 pixels, under 2 MB). Without a photo, the person's initials are shown.
 
 ## A member graduates or leaves

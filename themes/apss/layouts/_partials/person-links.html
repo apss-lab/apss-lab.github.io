@@ -1,0 +1,8 @@
+{{- /* Personal website, LinkedIn and Google Scholar links of a person, where given. */ -}}
+{{- $links := slice -}}
+{{- with .Params.website }}{{ $links = $links | append (dict "url" . "label" "Website") }}{{ end -}}
+{{- with .Params.linkedin }}{{ $links = $links | append (dict "url" . "label" "LinkedIn") }}{{ end -}}
+{{- with .Params.scholar }}{{ $links = $links | append (dict "url" . "label" "Google Scholar") }}{{ end -}}
+{{- with $links -}}
+<span class="person-links">{{ range $i, $l := . }}{{ if $i }}<span aria-hidden="true"> · </span>{{ end }}<a href="{{ $l.url }}">{{ $l.label }}</a>{{ end }}</span>
+{{- end -}}

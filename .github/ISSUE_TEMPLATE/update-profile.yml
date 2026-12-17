@@ -13,7 +13,7 @@ body:
     validations: { required: true }
   - type: textarea
     id: details
-    attributes: { label: Details, description: "Role, start or end date, degree, and current position for alumni." }
+    attributes: { label: Details, description: "Role, start or end date, degree, current position for alumni, and links to your personal website, LinkedIn and Google Scholar profiles." }
     validations: { required: true }
   - type: markdown
     attributes:

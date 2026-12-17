@@ -6,7 +6,7 @@
     <h2 id="current" class="rule-heading">Current members</h2>
     <ul class="people-grid people-grid-lg">
       {{- range (where $people "Params.status" "current").ByWeight }}
-      <li>{{ partial "person-photo.html" (dict "page" . "size" 192) }}<span class="name">{{ .Title }}</span><span class="muted small">{{ partial "person-role.html" . }}</span></li>
+      <li>{{ partial "person-photo.html" (dict "page" . "size" 192) }}<span class="name">{{ .Title }}</span><span class="muted small">{{ partial "person-role.html" . }}</span>{{ partial "person-links.html" . }}</li>
       {{- end }}
     </ul>
   </section>
@@ -17,19 +17,19 @@
     {{- $phd := where $alumni "Params.alumni_group" "phd" }}
     {{- with $phd }}
     <h3>Former PhD students</h3>
-    <ul class="rows">{{ range .ByWeight }}<li><span class="strong">{{ .Title }}</span><span class="muted">{{ .Params.destination }}</span></li>{{ end }}</ul>
+    <ul class="rows">{{ range .ByWeight }}<li><span><span class="strong">{{ .Title }}</span>{{ with partial "person-links.html" . }}<br>{{ . }}{{ end }}</span><span class="muted">{{ .Params.destination }}</span></li>{{ end }}</ul>
     {{- end }}
     {{- with where $alumni "Params.alumni_group" "masters" }}
     <h3>Former MSc, MRes and MEng students</h3>
     {{- $m := . }}{{ $periods := slice }}{{ range $m }}{{ $periods = $periods | append .Params.period }}{{ end }}
     {{- range sort (uniq $periods) "value" "desc" }}
     <p class="period">{{ . }}</p>
-    <ul class="rows">{{ range (where $m "Params.period" .).ByWeight }}<li><span class="strong">{{ .Title }}</span><span class="muted">{{ .Params.degree }}</span></li>{{ end }}</ul>
+    <ul class="rows">{{ range (where $m "Params.period" .).ByWeight }}<li><span><span class="strong">{{ .Title }}</span>{{ with partial "person-links.html" . }}<br>{{ . }}{{ end }}</span><span class="muted">{{ .Params.degree }}</span></li>{{ end }}</ul>
     {{- end }}
     {{- end }}
     {{- with where $alumni "Params.alumni_group" "undergraduate" }}
     <h3>Former undergraduate students</h3>
-    <ul class="rows">{{ range .ByWeight }}<li><span class="strong">{{ .Title }}</span><span class="muted">{{ .Params.note }}</span></li>{{ end }}</ul>
+    <ul class="rows">{{ range .ByWeight }}<li><span><span class="strong">{{ .Title }}</span>{{ with partial "person-links.html" . }}<br>{{ . }}{{ end }}</span><span class="muted">{{ .Params.note }}</span></li>{{ end }}</ul>
     {{- end }}
   </section>
 </div>
