@@ -3,7 +3,7 @@
     <a class="brand" href="{{ "/" | relURL }}" aria-label="APSS Research Lab, home">
       <img src="{{ "img/apss-logo-tagline.png" | relURL }}" alt="" width="133" height="57">
     </a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="nav-links">
       {{- $current := . }}
       {{- range site.Menus.main }}
       {{- $active := false }}
@@ -12,5 +12,10 @@
       {{- end }}
     </ul>
     <img class="imperial" src="{{ "img/imperial.png" | relURL }}" alt="Imperial College London" height="28">
+    {{- /* Menu button for small screens. Hidden until site.js runs; without JavaScript the links stay visible. */}}
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" hidden>
+      <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="visually-hidden">Menu</span>
+    </button>
   </nav>
 </header>

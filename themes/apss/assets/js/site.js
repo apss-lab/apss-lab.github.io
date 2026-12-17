@@ -44,6 +44,25 @@
   }
 
   /* ---------------------------------------------------------------- home page */
+  // Menu button on small screens (see .nav-toggle in site.css).
+  var navToggle = document.querySelector('.nav-toggle');
+  if (navToggle) {
+    var nav = navToggle.closest('.nav');
+    var setMenu = function (open) {
+      nav.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    document.documentElement.classList.add('js');
+    navToggle.hidden = false;
+    navToggle.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); navToggle.focus(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (nav.classList.contains('open') && !nav.contains(e.target)) { setMenu(false); }
+    });
+  }
+
   var dataNode = document.getElementById('apss-data');
   if (dataNode) {
     var DATA = JSON.parse(dataNode.textContent);
