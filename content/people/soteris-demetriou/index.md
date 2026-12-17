@@ -1,6 +1,6 @@
 ---
 title: "Soteris Demetriou"
-role: "Lab Lead"
+role: "Principal Investigator"
 status: current
 weight: 10
 name_variants:
