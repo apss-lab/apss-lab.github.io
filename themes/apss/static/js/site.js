@@ -49,6 +49,14 @@
     var DATA = JSON.parse(dataNode.textContent);
     var P = DATA.pubs.map(function (p, i) { p.i = i; return p; });
     var T = DATA.topics;
+    // Conference rank from data/venues.yaml, keyed by the venue name without its year.
+    var RANKS = ['A*', 'A', 'B', 'C'];
+    var VENUES = DATA.venues || {};
+    P.forEach(function (p) {
+      var v = VENUES[p.v.replace(/\s+'\d{2}$/, '')];
+      p.rank = v && RANKS.indexOf(v.rank) >= 0 ? v.rank : 'unranked';
+      p.rankScore = RANKS.indexOf(p.rank) >= 0 ? RANKS.length - RANKS.indexOf(p.rank) : 0;
+    });
     var TOPIC = {};
     T.forEach(function (t) { TOPIC[t.key] = t; t.n = P.filter(function (p) { return p.tp.indexOf(t.key) >= 0; }).length; });
     var state = { topic: '', focus: -1, year: P.length ? P[P.length - 1].y : 0 };
@@ -155,7 +163,7 @@
         b.type = 'button';
         b.addEventListener('click', function () { setFocus(p.i); });
         li.appendChild(b);
-        li.appendChild(el('span', 'muted small', ' ' + p.v));
+        li.appendChild(el('span', 'muted small', ' ' + p.v + (p.rank !== 'unranked' ? ' · CORE ' + p.rank : '')));
         return li;
       };
       views.push(function () {
@@ -197,11 +205,12 @@
           panel.appendChild(el('h3', null, t.name));
           if (t.description) { panel.appendChild(el('p', 'muted small', t.description)); }
           var list = el('ul');
+          // Most important first: conference rank, then year; pinned papers break ties.
           var pinned = t.pinned || [];
-          var inTopic = P.filter(function (p) { return p.tp.indexOf(t.key) >= 0; });
-          var first = pinned.map(function (s) { return inTopic.filter(function (p) { return p.s === s; })[0]; }).filter(Boolean);
-          var rest = inTopic.filter(function (p) { return pinned.indexOf(p.s) < 0; }).reverse();
-          first.concat(rest).slice(0, 6).forEach(function (p) { list.appendChild(paperItem(p)); });
+          var pin = function (p) { var n = pinned.indexOf(p.s); return n < 0 ? pinned.length : n; };
+          P.filter(function (p) { return p.tp.indexOf(t.key) >= 0; })
+            .sort(function (a, b) { return b.rankScore - a.rankScore || b.y - a.y || pin(a) - pin(b) || a.t.localeCompare(b.t); })
+            .slice(0, 6).forEach(function (p) { list.appendChild(paperItem(p)); });
           panel.appendChild(list);
           var all = el('a', null, 'All ' + t.n + ' papers in Publications →');
           all.href = DATA.pubsUrl + '#topic-' + t.key;

@@ -1,0 +1,26 @@
+# Conference ranks used to order papers in a topic's panel on the home page.
+# Papers are ordered by rank (A*, A, B, C, then all others), then by year, most recent first.
+# Source: ICORE2026 list, ICORE (formerly CORE) conference portal, https://portal.core.edu.au/conf-ranks/
+# The key is the venue name without the year, as written in a paper's "venue" field (for example "CCS" for "CCS '26").
+# Venues not listed here, including workshops, patents and reports, count as unranked.
+# rank: A*, A, B, C or unranked. Add a note when a rank does not come directly from the list.
+venues:
+  CCS: { rank: "A*" }
+  NDSS: { rank: "A*" }
+  OSDI: { rank: "A*" }
+  SOSP: { rank: "A*" }
+  INFOCOM: { rank: "A*" }
+  ECCV: { rank: "A*" }
+  SenSys: { rank: "A*", note: "ICORE2026 lists SenSys as 'unranked: merged'; A* is its rank in CORE2023." }
+  MobiSys: { rank: "A" }
+  DSN: { rank: "A" }
+  ACSAC: { rank: "A" }
+  AsiaCCS: { rank: "A" }
+  ESORICS: { rank: "A" }
+  SOUPS: { rank: "A" }
+  IROS: { rank: "A" }
+  Interspeech: { rank: "A" }
+  PoPETs: { rank: "A", note: "Ranked as PETS, the symposium at which PoPETs papers are presented." }
+  WiSec: { rank: "B" }
+  NSDI: { rank: "unranked", note: "ICORE2026 and CORE2023 list NSDI as 'National: USA', not as an international rank." }
+  IxD&A: { rank: "unranked", note: "Journal; ICORE ranks conferences only." }

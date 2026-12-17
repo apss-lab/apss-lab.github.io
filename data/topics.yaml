@@ -2,8 +2,9 @@
 # kind: ml (ML & AI), systems (Computer Systems) or human (Human Factors).
 # x, y: position on the map in percent. Security is the top edge, Privacy the right,
 # Safety the bottom and Performance & Reliability the left.
-# pinned (optional): publication file names, without .md, listed first in the topic's panel
-# on the home page, in the order given. Other papers follow, most recent first.
+# The panel beside the map lists a topic's papers by conference rank (data/venues.yaml), then year.
+# pinned (optional): publication file names, without .md; among papers of equal rank and year,
+# these come first, in the order given.
 topics:
 - key: auth
   name: "Access Control & Identity"

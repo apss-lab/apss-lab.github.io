@@ -107,6 +107,14 @@ for n in stray:
     error(os.path.join(ROOT, 'content', 'people', n), 'each person needs a folder: content/people/<name>/index.md')
 folded = {n.casefold(): n for n in names}
 
+# Venue ranks
+venues_path = os.path.join(ROOT, 'data', 'venues.yaml')
+with open(venues_path) as f:
+    venues = (yaml.safe_load(f) or {}).get('venues') or {}
+for k, info in venues.items():
+    if not isinstance(info, dict) or info.get('rank') not in ('A*', 'A', 'B', 'C', 'unranked'):
+        error(venues_path, f'venue "{k}": rank must be one of A*, A, B, C or unranked')
+
 # Publications
 pub_v = schema('publication.schema.json')
 titles = {}
@@ -118,6 +126,9 @@ for p in files('publications', r'^content/publications/[^/]+\.md$'):
     for k in d.get('topics') or []:
         if k not in topic_keys:
             error(p, f'topics: "{k}" is not a topic key in data/topics.yaml (known keys: {", ".join(topic_keys)})')
+    series = re.sub(r"\s+'\d{2}$", '', str(d.get('venue') or ''))
+    if d.get('type') in ('conference', 'journal') and series not in venues:
+        error(p, f'venue "{series}" is not in data/venues.yaml; add it with its ICORE rank (or "unranked")')
     t = (d.get('title') or '').strip().casefold()
     if t in titles:
         error(p, f'the same title is used in {rel(titles[t])}')
