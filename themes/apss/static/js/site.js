@@ -63,7 +63,13 @@
     var views = [];
     var render = function () { views.forEach(function (v) { v(); }); };
     var setTopic = function (k) { state.topic = state.topic === k ? '' : k; state.focus = -1; render(); };
-    var setFocus = function (i) { state.focus = state.focus === i ? -1 : i; render(); };
+    // Only the latest selection is shown: choosing a paper clears the topic, and moves the timeline to its year.
+    var setFocus = function (i) {
+      state.focus = state.focus === i ? -1 : i;
+      if (state.focus >= 0) { state.topic = ''; state.year = P[i].y; }
+      render();
+    };
+    var setYear = function (y) { state.year = y; state.focus = -1; state.topic = ''; render(); };
     var inScope = function (p) {
       if (state.focus >= 0) { return p.i === state.focus || (state.topic && p.tp.indexOf(state.topic) >= 0); }
       return !state.topic || p.tp.indexOf(state.topic) >= 0;
@@ -296,7 +302,7 @@
           b.type = 'button';
           b.style.left = tx(yy) + '%';
           b.style.top = (BASE + 32) + 'px';
-          b.addEventListener('click', function () { state.year = yy; state.focus = -1; render(); });
+          b.addEventListener('click', function () { setYear(yy); });
           yearGroup.appendChild(b);
           yearBtns.push({ el: b, y: yy });
         })(y);
@@ -313,13 +319,13 @@
       slider.style.left = 'calc(' + tx(Y0) + '% - 11px)';
       slider.style.width = 'calc(' + (tx(Y1) - tx(Y0)) + '% + 22px)';
       slider.style.top = (BASE + 8) + 'px';
-      slider.addEventListener('input', function () { state.year = Number(slider.value); state.focus = -1; render(); });
+      slider.addEventListener('input', function () { setYear(Number(slider.value)); });
       tl.appendChild(slider);
       var listBox = document.getElementById('timeline-list');
       views.push(function () {
+        // A topic's thread is drawn only while that topic is selected.
         threadEls.forEach(function (t) {
-          var fp = state.focus >= 0 ? P[state.focus] : null;
-          t.el.setAttribute('stroke-opacity', state.topic === t.k ? '0.75' : (fp && fp.tp.indexOf(t.k) >= 0 ? '0.45' : '0.06'));
+          t.el.setAttribute('stroke-opacity', state.topic === t.k ? '0.75' : '0.06');
         });
         tdots.forEach(function (d, i) {
           var p = P[i], on = inScope(p);
