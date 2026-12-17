@@ -316,15 +316,23 @@
         });
         yearBtns.forEach(function (b) { b.el.setAttribute('aria-pressed', b.y === state.year ? 'true' : 'false'); });
         listBox.textContent = '';
-        var ol = el('ol', 'year-list');
-        (byYear[state.year] || []).forEach(function (p) {
-          var li = el('li');
-          li.appendChild(el('span', 'pub-title', p.t));
-          li.appendChild(el('span', 'muted small', p.v));
-          li.appendChild(linksNode(p));
-          ol.appendChild(li);
+        // Conference and journal papers first, then other outputs; each group by conference rank.
+        var yearPubs = byYear[state.year] || [];
+        var isMain = function (p) { return p.ty === 'conference' || p.ty === 'journal'; };
+        [['Conference and journal papers', yearPubs.filter(isMain)],
+         ['Workshops, patents and other outputs', yearPubs.filter(function (p) { return !isMain(p); })]].forEach(function (g) {
+          if (!g[1].length) { return; }
+          listBox.appendChild(el('h3', 'year-group-label', g[0]));
+          var ol = el('ol', 'year-list');
+          g[1].slice().sort(function (a, b) { return b.rankScore - a.rankScore || a.t.localeCompare(b.t); }).forEach(function (p) {
+            var li = el('li');
+            li.appendChild(el('span', 'pub-title', p.t));
+            li.appendChild(el('span', 'muted small', p.v));
+            li.appendChild(linksNode(p));
+            ol.appendChild(li);
+          });
+          listBox.appendChild(ol);
         });
-        listBox.appendChild(ol);
       });
     }
     render();
