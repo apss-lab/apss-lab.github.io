@@ -168,7 +168,11 @@ details.more .news-item { margin-bottom: 16px; }
 .pub-links a { text-decoration: none; padding: 4px 0; }
 .award { color: var(--award); padding: 4px 0; }
 .pub-topics { display: flex; flex-wrap: wrap; gap: 6px; }
-.tag { font-size: 12px; color: var(--muted); background: var(--bg); border: 1px solid var(--rule); border-radius: 999px; padding: 2px 10px; }
+.tag, .topic-chip { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 12px; font-weight: 600; color: var(--ink); background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 999px; padding: 3px 10px; }
+.tag .swatch, .topic-chip .swatch { width: 10px; height: 10px; }
+.topic-chip { cursor: pointer; }
+.topic-chip:hover { border-color: var(--accent); }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .pub[hidden], .year-group[hidden] { display: none; }
 
 /* People page */

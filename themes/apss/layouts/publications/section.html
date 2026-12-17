@@ -1,6 +1,7 @@
 {{ define "main" }}
 {{- $topics := hugo.Data.topics.topics -}}
 {{- $tname := dict -}}{{- range $topics }}{{ $tname = merge $tname (dict .key .name) }}{{ end -}}
+{{- $tkind := dict -}}{{- range $topics }}{{ $tkind = merge $tkind (dict .key .kind) }}{{ end -}}
 <div class="wrap page">
   <h1>Publications</h1>
   <div class="filters" id="pub-filters" hidden>
@@ -41,7 +42,7 @@
         {{ partial "authors.html" . }}
         <span class="pub-venue">{{ with .Params.venue_full }}{{ . }} · {{ end }}<em>{{ .Params.venue }}</em></span>
         {{ partial "pub-links.html" . }}
-        <span class="pub-topics">{{ range .Params.topics }}<span class="tag">{{ index $tname . }}</span>{{ end }}</span>
+        <span class="pub-topics">{{ range .Params.topics }}<span class="tag"><span class="swatch kind-{{ index $tkind . }}" aria-hidden="true"></span>{{ index $tname . }}</span>{{ end }}</span>
       </li>
       {{- end }}
     </ol>

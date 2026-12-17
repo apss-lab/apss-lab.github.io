@@ -163,7 +163,7 @@
         b.type = 'button';
         b.addEventListener('click', function () { setFocus(p.i); });
         li.appendChild(b);
-        li.appendChild(el('span', 'muted small', ' ' + p.v));
+        li.appendChild(el('span', 'muted small', ' ' + p.v + ', ' + p.c));
         return li;
       };
       views.push(function () {
@@ -188,18 +188,20 @@
         panel.textContent = '';
         if (fp) {
           panel.appendChild(el('h3', null, fp.t));
-          panel.appendChild(el('p', 'muted small', fp.v + ' · ' + fp.y));
+          panel.appendChild(el('p', 'muted small', fp.v + ', ' + fp.c));
           panel.appendChild(linksNode(fp));
-          var ul = el('ul');
+          var chips = el('div', 'chip-row');
           fp.tp.forEach(function (k) {
-            var li = el('li');
-            var b = el('button', 'link', TOPIC[k].name);
+            var b = el('button', 'topic-chip');
             b.type = 'button';
+            var sw = el('span', 'swatch kind-' + TOPIC[k].kind);
+            sw.setAttribute('aria-hidden', 'true');
+            b.appendChild(sw);
+            b.appendChild(document.createTextNode(TOPIC[k].name));
             b.addEventListener('click', function () { setTopic(k); });
-            li.appendChild(b);
-            ul.appendChild(li);
+            chips.appendChild(b);
           });
-          panel.appendChild(ul);
+          panel.appendChild(chips);
         } else if (state.topic) {
           var t = TOPIC[state.topic];
           panel.appendChild(el('h3', null, t.name));
