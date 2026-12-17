@@ -211,3 +211,4 @@ details.more .news-item { margin-bottom: 16px; }
   .join-banner { padding: 32px 24px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .blob { transition: none; } }
+.panel-kicker { margin: -4px 0 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }

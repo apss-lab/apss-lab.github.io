@@ -163,7 +163,7 @@
         b.type = 'button';
         b.addEventListener('click', function () { setFocus(p.i); });
         li.appendChild(b);
-        li.appendChild(el('span', 'muted small', ' ' + p.v + (p.rank !== 'unranked' ? ' · CORE ' + p.rank : '')));
+        li.appendChild(el('span', 'muted small', ' ' + p.v));
         return li;
       };
       views.push(function () {
@@ -203,6 +203,7 @@
         } else if (state.topic) {
           var t = TOPIC[state.topic];
           panel.appendChild(el('h3', null, t.name));
+          panel.appendChild(el('p', 'panel-kicker', 'Selected publications'));
           if (t.description) { panel.appendChild(el('p', 'muted small', t.description)); }
           var list = el('ul');
           // Most important first: conference rank, then year; pinned papers break ties.
