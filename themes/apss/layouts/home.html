@@ -97,10 +97,12 @@
 {{- /* Data for the map and timeline scripts. A JSON data block is not executed, so the CSP is unaffected. */}}
 {{- $items := slice }}
 {{- range sort $pubs "Params.year" }}
+{{- $lab := partialCached "lab-names.html" . "lab-names" }}
+{{- $au := slice }}{{ range .Params.authors }}{{ $au = $au | append (dict "n" . "l" (in $lab .)) }}{{ end }}
 {{- $first := index .Params.authors 0 }}
 {{- $cite := index (last 1 (split $first " ")) 0 }}
 {{- if gt (len .Params.authors) 1 }}{{ $cite = printf "%s et al." $cite }}{{ end }}
-{{- $items = $items | append (dict "s" .File.ContentBaseName "c" $cite "t" .Title "y" .Params.year "v" .Params.venue "ty" .Params.type "tp" .Params.topics "aw" (.Params.award | default "") "links" (.Params.links | default dict) "pos" (.Params.map_position | default slice)) }}
+{{- $items = $items | append (dict "s" .File.ContentBaseName "au" $au "c" $cite "t" .Title "y" .Params.year "v" .Params.venue "ty" .Params.type "tp" .Params.topics "aw" (.Params.award | default "") "links" (.Params.links | default dict) "pos" (.Params.map_position | default slice)) }}
 {{- end }}
 <script type="application/json" id="apss-data">{{ dict "pubs" $items "topics" hugo.Data.topics.topics "venues" hugo.Data.venues.venues "pubsUrl" ("publications/" | relURL) | jsonify | safeJS }}</script>
 {{ end }}

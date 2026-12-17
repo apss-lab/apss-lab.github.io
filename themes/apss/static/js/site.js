@@ -327,6 +327,12 @@
           g[1].slice().sort(function (a, b) { return b.rankScore - a.rankScore || a.t.localeCompare(b.t); }).forEach(function (p) {
             var li = el('li');
             li.appendChild(el('span', 'pub-title', p.t));
+            var au = el('span', 'authors');
+            p.au.forEach(function (a, n) {
+              au.appendChild(a.l ? el('strong', null, a.n) : document.createTextNode(a.n));
+              if (n < p.au.length - 1) { au.appendChild(document.createTextNode(', ')); }
+            });
+            li.appendChild(au);
             li.appendChild(el('span', 'muted small', p.v));
             li.appendChild(linksNode(p));
             ol.appendChild(li);
