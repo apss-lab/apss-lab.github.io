@@ -46,7 +46,7 @@ hugo server
 
 ## Custom domain
 
-At cut-over, the Department of Computing's computing support group (CSG) must point `apss.doc.ic.ac.uk` to GitHub Pages with a CNAME record. The domain is then set under **Settings → Pages → Custom domain**, with HTTPS enforced. Until then the site is available at the GitHub Pages address.
+At cut-over, the Department of Computing's computing support group (CSG) must point `apss.doc.ic.ac.uk` to GitHub Pages with a CNAME record. The domain is then set under **Settings → Pages → Custom domain**, with HTTPS enforced. Until then the site is available at https://apss-lab.github.io/ (this repository is named `apss-lab.github.io` so that GitHub serves it at the organisation's root address).
 
 ## Content sources
 

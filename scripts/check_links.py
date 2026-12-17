@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check that every internal link and asset reference in the built site resolves to a file.
 
-Usage: python scripts/check_links.py [build directory, default: public] [base path, e.g. /group-website]
+Usage: python scripts/check_links.py [build directory, default: public] [base path, e.g. /docs]
 The base path is the URL prefix the site is served under; it is removed from root-relative links.
 External links are not fetched; checking them would make the build depend on other sites.
 """
