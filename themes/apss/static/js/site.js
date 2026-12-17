@@ -323,9 +323,10 @@
       tl.appendChild(slider);
       var listBox = document.getElementById('timeline-list');
       views.push(function () {
-        // A topic's thread is drawn only while that topic is selected.
+        // Threads: the selected topic's, or else those of the selected paper's topics.
         threadEls.forEach(function (t) {
-          t.el.setAttribute('stroke-opacity', state.topic === t.k ? '0.75' : '0.06');
+          var fp = state.focus >= 0 ? P[state.focus] : null;
+          t.el.setAttribute('stroke-opacity', state.topic === t.k ? '0.75' : (fp && fp.tp.indexOf(t.k) >= 0 ? '0.45' : '0.06'));
         });
         tdots.forEach(function (d, i) {
           var p = P[i], on = inScope(p);
