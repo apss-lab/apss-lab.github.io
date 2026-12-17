@@ -1,0 +1,3 @@
+{{- $lab := partialCached "lab-names.html" . "lab-names" -}}
+{{- $n := len .Params.authors -}}
+<span class="authors">{{ range $i, $a := .Params.authors }}{{ if in $lab $a }}<strong>{{ $a }}</strong>{{ else }}{{ $a }}{{ end }}{{ if lt (add $i 1) $n }}, {{ end }}{{ end }}</span>

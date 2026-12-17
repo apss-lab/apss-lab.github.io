@@ -1,0 +1,7 @@
+{{- /* An incoming member's role is derived from the start date and changes automatically once that date has passed. */ -}}
+{{- $role := .Params.role -}}
+{{- with .Params.start -}}
+  {{- $s := time . -}}
+  {{- if $s.After now -}}{{- $role = printf "Incoming %s (%s)" $role ($s.Format "January 2006") -}}{{- end -}}
+{{- end -}}
+{{- return $role -}}

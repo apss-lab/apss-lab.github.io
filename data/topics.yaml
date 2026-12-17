@@ -1,0 +1,71 @@
+# Research topics shown on the home page map and used as filters on the Publications page.
+# kind: ml (ML & AI), systems (Computer Systems) or human (Human Factors).
+# x, y: position on the map in percent. Security is the top edge, Privacy the right,
+# Safety the bottom and Performance & Reliability the left.
+topics:
+- key: auth
+  name: "Access Control & Identity"
+  kind: systems
+  x: 40
+  y: 14
+  description: "Study of effective and efficient authentication, authorization and access-control mechanisms."
+- key: mobile
+  name: "Mobile, Web & IoT Security"
+  kind: systems
+  x: 66
+  y: 22
+  description: "Study of adversarial capabilities and development of novel defense strategies for smartphone and IoT systems."
+- key: devpriv
+  name: "Device & App Privacy"
+  kind: systems
+  x: 85
+  y: 36
+  description: ""
+- key: mlpriv
+  name: "ML Privacy & Leakage"
+  kind: ml
+  x: 80
+  y: 60
+  description: ""
+- key: health
+  name: "Speech & Health AI"
+  kind: ml
+  x: 76
+  y: 83
+  description: ""
+- key: genai
+  name: "Generative AI Safety"
+  kind: ml
+  x: 50
+  y: 86
+  description: "Research on the robustness of generative AI models against security, privacy, and safety exploits, and on the design of effective and efficient safeguards."
+- key: xai
+  name: "Explainable & Contestable AI"
+  kind: ml
+  x: 48
+  y: 62
+  description: ""
+- key: adv
+  name: "Adversarial ML"
+  kind: ml
+  x: 38
+  y: 38
+  description: ""
+- key: cps
+  name: "Autonomous Vehicles & CPS"
+  kind: systems
+  x: 22
+  y: 72
+  description: "Study on the security and privacy of machine learning models and applications in IoT and cyber-physical systems."
+- key: sys
+  name: "Systems at Scale"
+  kind: systems
+  x: 13
+  y: 32
+  description: ""
+- key: hci
+  name: "Usable Security"
+  kind: human
+  x: 64
+  y: 44
+  description: ""

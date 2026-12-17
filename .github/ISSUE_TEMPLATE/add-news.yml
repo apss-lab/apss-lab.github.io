@@ -1,0 +1,17 @@
+name: Add a news item
+description: Ask a website editor to add an announcement.
+title: "Add news: "
+labels: [content, news]
+body:
+  - type: input
+    id: date
+    attributes: { label: Month and year, description: For example September 2026. }
+    validations: { required: true }
+  - type: dropdown
+    id: category
+    attributes: { label: Category, options: [Publication, Award, Grant, Talk, People, Event] }
+    validations: { required: true }
+  - type: textarea
+    id: text
+    attributes: { label: Announcement text }
+    validations: { required: true }

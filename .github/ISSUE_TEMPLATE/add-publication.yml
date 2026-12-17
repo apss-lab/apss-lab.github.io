@@ -1,0 +1,41 @@
+name: Add a publication
+description: Ask a website editor to add a paper. Editors can also add it directly; see CONTRIBUTING.md.
+title: "Add publication: "
+labels: [content, publication]
+body:
+  - type: input
+    id: title
+    attributes: { label: Title }
+    validations: { required: true }
+  - type: textarea
+    id: authors
+    attributes: { label: Authors, description: One per line, spelled exactly as in the paper. }
+    validations: { required: true }
+  - type: input
+    id: venue
+    attributes: { label: Venue, description: "Short form, for example NDSS '27." }
+    validations: { required: true }
+  - type: input
+    id: year
+    attributes: { label: Year }
+    validations: { required: true }
+  - type: dropdown
+    id: type
+    attributes: { label: Type, options: [Conference, Journal, Workshop, Patent, Other] }
+    validations: { required: true }
+  - type: textarea
+    id: topics
+    attributes: { label: Topics, description: One to three topics from the Research topics map. }
+    validations: { required: true }
+  - type: textarea
+    id: links
+    attributes: { label: Links, description: "PDF, arXiv, DOI, code, dataset, video, slides, poster or project page. One per line." }
+  - type: input
+    id: award
+    attributes: { label: Award, description: Leave empty if none. }
+  - type: checkboxes
+    id: news
+    attributes:
+      label: News
+      options:
+        - label: Also add a news announcement

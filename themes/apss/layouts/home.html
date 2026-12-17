@@ -1,0 +1,103 @@
+{{ define "main" }}
+{{- $pubs := where site.RegularPages "Section" "publications" -}}
+{{- $lead := site.GetPage (printf "/people/%s" .Params.intro_by) -}}
+<section class="wrap hero">
+  <div class="hero-left">
+    <p class="eyebrow">{{ .Params.eyebrow }}</p>
+    <h1>{{ .Params.question }}</h1>
+    <img class="hero-art" src="{{ "img/network.png" | relURL }}" alt="">
+  </div>
+  <figure class="hero-quote">
+    <blockquote><span class="quote-mark" aria-hidden="true">“</span>{{ .Content }}</blockquote>
+    {{- with $lead }}
+    <figcaption><span class="rule" aria-hidden="true"></span>{{ partial "person-photo.html" (dict "page" . "size" 112) }}<span><strong>Dr {{ .Title }}</strong><span>{{ partial "person-role.html" . }}</span></span></figcaption>
+    {{- end }}
+  </figure>
+</section>
+
+<section id="research" class="band band-top">
+  <div class="wrap stack">
+    <div>
+      <h2>Research topics</h2>
+      <p class="muted">Select a topic or a paper.</p>
+    </div>
+    <div class="legend">
+      <span><span class="swatch kind-ml"></span>ML &amp; AI</span>
+      <span><span class="swatch kind-systems"></span>Computer Systems</span>
+      <span><span class="swatch kind-human"></span>Human Factors</span>
+      <span><br></span>
+    </div>
+    <div class="map-layout">
+      <div class="map" id="map" aria-label="Research topics map">
+        <span class="edge edge-top">Security</span>
+        <span class="edge edge-right">Privacy</span>
+        <span class="edge edge-bottom">Safety</span>
+        <span class="edge edge-left">Performance &amp; Reliability</span>
+        <noscript>
+          <ul class="topic-fallback">{{ range hugo.Data.topics.topics }}<li><a href="{{ "publications/" | relURL }}#topic-{{ .key }}">{{ .name }}</a></li>{{ end }}</ul>
+        </noscript>
+      </div>
+      <aside class="map-panel" id="map-panel" aria-live="polite">
+        <h3>{{ len $pubs }} papers</h3>
+        <p class="muted">Each paper sits between the topics it contributes to.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="timeline" class="band band-bottom">
+  <div class="wrap stack">
+    <div>
+      <h2>Research Timeline, 2011–{{ now.Year }}</h2>
+      <p class="muted">Select a year to list its papers.</p>
+    </div>
+    <div class="timeline" id="timeline-chart" aria-label="Publications by year">
+      <noscript><p><a href="{{ "publications/" | relURL }}">All publications by year</a></p></noscript>
+    </div>
+    <div id="timeline-list" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="wrap two-col">
+  <div id="news" class="stack-sm">
+    <h2>News</h2>
+    {{- $news := (where site.RegularPages "Section" "news").ByDate.Reverse }}
+    {{- range first 4 $news }}{{ partial "news-item.html" . }}{{ end }}
+    {{- if gt (len $news) 4 }}
+    <details class="more">
+      <summary>Show all {{ len $news }} announcements</summary>
+      {{- range after 4 $news }}{{ partial "news-item.html" . }}{{ end }}
+    </details>
+    {{- end }}
+  </div>
+  <div id="people" class="stack-sm">
+    <div class="row-between"><h2>People</h2><a href="{{ "people/" | relURL }}">People and alumni →</a></div>
+    <ul class="people-grid">
+      {{- range (where (where site.RegularPages "Section" "people") "Params.status" "current").ByWeight }}
+      <li>{{ partial "person-photo.html" (dict "page" . "size" 144) }}<span class="name">{{ .Title }}</span><span class="muted small">{{ partial "person-role.html" . }}</span></li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+
+{{- with site.GetPage "/join" }}
+<section class="wrap join-banner-wrap">
+  <div class="join-banner">
+    <img class="join-mark" src="{{ "img/alpha.png" | relURL }}" alt="">
+    <div>
+      <h2>{{ .Params.banner_heading }}</h2>
+      <p>{{ .Params.banner_text }}</p>
+      <p class="strong">{{ .Params.banner_funding }}</p>
+    </div>
+    <a class="button button-light" href="{{ .RelPermalink }}">{{ .Params.banner_button }}</a>
+  </div>
+</section>
+{{- end }}
+
+{{- /* Data for the map and timeline scripts. A JSON data block is not executed, so the CSP is unaffected. */}}
+{{- $items := slice }}
+{{- range sort $pubs "Params.year" }}
+{{- $items = $items | append (dict "t" .Title "y" .Params.year "v" .Params.venue "ty" .Params.type "tp" .Params.topics "aw" (.Params.award | default "") "links" (.Params.links | default dict) "pos" (.Params.map_position | default slice)) }}
+{{- end }}
+<script type="application/json" id="apss-data">{{ dict "pubs" $items "topics" hugo.Data.topics.topics "pubsUrl" ("publications/" | relURL) | jsonify | safeJS }}</script>
+{{ end }}

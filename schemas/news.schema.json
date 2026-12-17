@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "News item (content/news/<yyyy-mm>-<slug>.md)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "date", "category"],
+  "properties": {
+    "title": { "type": "string", "minLength": 3 },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "category": { "enum": ["publication", "award", "grant", "talk", "people", "event"] },
+    "draft": { "type": "boolean" }
+  }
+}

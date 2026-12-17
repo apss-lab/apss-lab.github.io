@@ -1,0 +1,17 @@
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="{{ "/" | relURL }}" aria-label="APSS Research Lab, home">
+      <img src="{{ "img/alpha.png" | relURL }}" alt="" width="40" height="40">
+      <span class="brand-text"><span class="brand-pss">pss</span><span class="brand-sub">Research Lab</span></span>
+    </a>
+    <ul class="nav-links">
+      {{- $current := . }}
+      {{- range site.Menus.main }}
+      {{- $active := false }}
+      {{- with .Page }}{{ $active = and (ne .Section "") (eq $current.Section .Section) }}{{ end }}
+      <li><a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+      {{- end }}
+    </ul>
+    <img class="imperial" src="{{ "img/imperial.png" | relURL }}" alt="Imperial College London" height="28">
+  </nav>
+</header>
