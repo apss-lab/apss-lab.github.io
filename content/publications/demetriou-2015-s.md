@@ -9,6 +9,7 @@ authors:
 - "XiaoFeng Wang"
 - "Carl A Gunter"
 venue: "NDSS '15"
+venue_full: "The Network and Distributed System Security Symposium (NDSS)"
 year: 2015
 type: conference
 topics: [mobile, auth]

@@ -8,6 +8,7 @@ authors:
 - "Carl A Gunter"
 - "Masooda Bashir"
 venue: "SOUPS '23"
+venue_full: "USENIX Symposium on Usable Privacy and Security (SOUPS)"
 year: 2023
 type: conference
 topics: [hci, mobile]

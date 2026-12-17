@@ -7,6 +7,7 @@ authors:
 - "Soteris Demetriou"
 - "Muhammad Naveed"
 venue: "ACSAC '21"
+venue_full: "Annual Computer Security Applications Conference"
 year: 2021
 type: conference
 topics: [mobile]

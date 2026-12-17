@@ -9,6 +9,7 @@ authors:
 - "Xiaoyong Zhou"
 - "Michael Grace"
 venue: "WiSec '17"
+venue_full: "Proceedings of the 10th ACM Conference on Security and Privacy in Wireless and Mobile Networks"
 year: 2017
 type: conference
 topics: [mobile, auth]

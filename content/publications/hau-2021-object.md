@@ -6,6 +6,7 @@ authors:
 - "Soteris Demetriou"
 - "Emil C Lupu"
 venue: "AutoSec '21"
+venue_full: "Workshop on Automotive and Autonomous Vehicle Security (AutoSec)"
 year: 2021
 type: workshop
 topics: [adv, cps]

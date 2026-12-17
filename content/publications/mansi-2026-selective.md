@@ -6,6 +6,7 @@ authors:
 - "Francesca Toni"
 - "Soteris Demetriou"
 venue: "CCS '26"
+venue_full: "Proceedings of the 33rd ACM SIGSAC Conference on Computer and Communications Security (CCS)"
 year: 2026
 type: conference
 topics: [xai, genai, adv]

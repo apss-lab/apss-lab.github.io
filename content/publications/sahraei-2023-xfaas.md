@@ -9,6 +9,7 @@ authors:
 - "Neeraj Pathak"
 - "+13 others"
 venue: "SOSP '23"
+venue_full: "Proceedings of the 29th Symposium on Operating Systems Principles"
 year: 2023
 type: conference
 topics: [sys]

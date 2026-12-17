@@ -8,6 +8,7 @@ authors:
 - "Soteris Demetriou"
 - "Carl Gunter"
 venue: "US Patent"
+venue_full: "US Patent 10,685,142"
 year: 2020
 type: patent
 topics: [mobile, auth]

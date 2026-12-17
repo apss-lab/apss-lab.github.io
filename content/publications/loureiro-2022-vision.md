@@ -7,6 +7,7 @@ authors:
 - "Soteris Demetriou"
 - "Charles Weir"
 venue: "EuroUSEC '22"
+venue_full: "Proceedings of the 2022 European Symposium on Usable Security"
 year: 2022
 type: workshop
 topics: [hci]

@@ -5,6 +5,7 @@ authors:
 - "Soteris Demetriou"
 - "Emil C Lupu"
 venue: "SPW '22"
+venue_full: "2022 IEEE Security and Privacy Workshops (SPW)"
 year: 2022
 type: workshop
 topics: [adv, cps]

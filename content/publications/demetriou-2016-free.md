@@ -7,6 +7,7 @@ authors:
 - "Aston Zhang"
 - "Carl A Gunter"
 venue: "NDSS '16"
+venue_full: "The Network and Distributed System Security Symposium (NDSS)"
 year: 2016
 type: conference
 topics: [devpriv, mobile]

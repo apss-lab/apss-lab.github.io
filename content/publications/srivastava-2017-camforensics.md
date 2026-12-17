@@ -7,6 +7,7 @@ authors:
 - "Landon P Cox"
 - "Kyu-Han Kim"
 venue: "SenSys '17"
+venue_full: "Proceedings of the 15th ACM Conference on Embedded Network Sensor Systems"
 year: 2017
 type: conference
 topics: [devpriv, mobile]

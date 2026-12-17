@@ -3,6 +3,7 @@ title: "Analyzing & Designing the Security of Shared Resources on Smartphone Ope
 authors:
 - "Demetriou Soteris"
 venue: "PhD thesis, UIUC"
+venue_full: "PhD thesis, University of Illinois at Urbana-Champaign"
 year: 2018
 type: other
 topics: [mobile, auth]

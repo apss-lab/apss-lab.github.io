@@ -7,6 +7,7 @@ authors:
 - "Hamed Haddadi"
 - "Soteris Demetriou"
 venue: "DPML '21"
+venue_full: "Distributed and Private Machine Learning (DPML) workshop"
 year: 2021
 type: workshop
 topics: [mlpriv]

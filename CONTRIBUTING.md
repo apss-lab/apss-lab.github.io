@@ -29,6 +29,7 @@ The research map, the timeline, the filters and the counts are generated from th
      - "Chengzeng You"
      - "Soteris Demetriou"
    venue: "CCS '27"
+   venue_full: "Proceedings of the 34th ACM SIGSAC Conference on Computer and Communications Security (CCS)"
    year: 2027
    type: conference        # conference, journal, workshop, patent or other
    topics: [adv, cps]      # one to three keys from data/topics.yaml

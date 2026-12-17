@@ -6,6 +6,7 @@ authors:
 - "Karan Ganju"
 - "C Gunter"
 venue: "NDSS '18"
+venue_full: "The Network and Distributed System Security Symposium (NDSS)"
 year: 2018
 type: conference
 topics: [auth, mobile]

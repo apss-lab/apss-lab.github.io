@@ -9,6 +9,7 @@ authors:
 - "Andrea Cavallaro"
 - "Hamed Haddadi"
 venue: "MobiSys '20"
+venue_full: "Proceedings of the 18th International Conference on Mobile Systems, Applications, and Services"
 year: 2020
 type: conference
 topics: [mlpriv, devpriv]

@@ -9,6 +9,7 @@ authors:
 - "XiaoFeng Wang"
 - "+4 others"
 venue: "DSN '17"
+venue_full: "2017 47th Annual IEEE/IFIP International Conference on Dependable Systems and Networks (DSN)"
 year: 2017
 type: conference
 topics: [mobile]

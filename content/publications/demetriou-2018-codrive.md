@@ -5,6 +5,7 @@ authors:
 - "Puneet Jain"
 - "Kyu-Han Kim"
 venue: "INFOCOM '18"
+venue_full: "IEEE INFOCOM 2018-IEEE Conference on Computer Communications"
 year: 2018
 type: conference
 topics: [cps]

@@ -10,6 +10,7 @@ authors:
 - "Carl A Gunter"
 - "Klara Nahrstedt"
 venue: "CCS '13"
+venue_full: "Proceedings of the 2013 ACM SIGSAC conference on Computer & communications security"
 year: 2013
 type: conference
 topics: [devpriv, mobile]

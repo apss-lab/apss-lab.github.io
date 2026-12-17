@@ -5,6 +5,7 @@ authors:
 - "Francesca Toni"
 - "Soteris Demetriou"
 venue: "EXTRAAMAS '26"
+venue_full: "Proceedings of the 8th International Workshop on EXplainable, Trustworthy, and Responsible AI and Multi-Agent Systems (EXTRAAMAS 2026)"
 year: 2026
 type: workshop
 topics: [genai, xai]

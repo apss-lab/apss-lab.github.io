@@ -9,6 +9,7 @@ authors:
 - "Thanh Hai Le"
 - "Soteris Demetriou"
 venue: "PoPETs '25"
+venue_full: "Proceedings on Privacy Enhancing Technologies"
 year: 2025
 type: journal
 topics: [genai, mlpriv, adv]

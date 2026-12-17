@@ -36,9 +36,10 @@
       {{- $links := .Params.links | default dict }}
       {{- $has := slice }}{{ range $k, $v := $links }}{{ $has = $has | append $k }}{{ end }}{{ if .Params.award }}{{ $has = $has | append "award" }}{{ end }}
       <li class="pub" data-type="{{ .Params.type }}" data-topics="{{ delimit .Params.topics " " }}" data-has="{{ delimit $has " " }}">
-        <span class="pub-meta">{{ partial "type-label.html" . }} · <em>{{ .Params.venue }}</em></span>
+        <span class="pub-meta">{{ partial "type-label.html" . }}</span>
         <span class="pub-title">{{ .Title }}</span>
         {{ partial "authors.html" . }}
+        <span class="pub-venue">{{ with .Params.venue_full }}{{ . }} · {{ end }}<em>{{ .Params.venue }}</em></span>
         {{ partial "pub-links.html" . }}
         <span class="pub-topics">{{ range .Params.topics }}<span class="tag">{{ index $tname . }}</span>{{ end }}</span>
       </li>

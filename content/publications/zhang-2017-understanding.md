@@ -9,6 +9,7 @@ authors:
 - "Peiyuan Zong"
 - "+4 others"
 venue: "arXiv 2017"
+venue_full: "arXiv preprint arXiv:1703.09809"
 year: 2017
 type: other
 topics: [mobile]

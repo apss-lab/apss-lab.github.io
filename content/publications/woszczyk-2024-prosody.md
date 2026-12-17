@@ -5,6 +5,7 @@ authors:
 - "Ranya Aloufi"
 - "Soteris Demetriou"
 venue: "Interspeech '24"
+venue_full: "Interspeech"
 year: 2024
 type: conference
 topics: [health, mlpriv]

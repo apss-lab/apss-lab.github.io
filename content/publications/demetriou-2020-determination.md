@@ -4,6 +4,7 @@ authors:
 - "Soteris Demetriou"
 - "Puneet Jain"
 venue: "US Patent"
+venue_full: "US Patent 10,778,516"
 year: 2020
 type: patent
 topics: [mobile]

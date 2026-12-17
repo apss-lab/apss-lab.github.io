@@ -7,6 +7,7 @@ authors:
 - "Soteris Demetriou"
 - "Björn W. Schuller"
 venue: "Interspeech '22"
+venue_full: "Interspeech 2022, 23rd Annual Conference of the International Speech Communication Association, Incheon, Korea, 18-22 September 2022"
 year: 2022
 type: conference
 topics: [health]

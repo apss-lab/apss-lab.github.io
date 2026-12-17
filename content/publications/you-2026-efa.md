@@ -5,6 +5,7 @@ authors:
 - "Binbin Xu"
 - "Soteris Demetriou"
 venue: "ECCV '26"
+venue_full: "Proceedings of the 19th European Conference on Computer Vision (ECCV)"
 year: 2026
 type: conference
 topics: [adv, xai, cps]

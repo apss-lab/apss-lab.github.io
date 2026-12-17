@@ -160,6 +160,8 @@ details.more .news-item { margin-bottom: 16px; }
 .pub { display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
 .pub-meta { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--muted); }
 .pub-title { font-family: var(--head); font-size: 17px; font-weight: 700; line-height: 1.4; }
+.pub-venue { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.pub-venue em { font-style: normal; font-weight: 600; color: var(--ink); }
 .authors { font-size: 14px; color: var(--muted); }
 .authors strong { color: var(--ink); }
 .pub-links { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; font-weight: 600; }

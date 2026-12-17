@@ -5,6 +5,7 @@ authors:
 - "Soteris Demetriou"
 - "Carl A Gunter"
 venue: "CCS '16"
+venue_full: "Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security"
 year: 2016
 type: conference
 topics: [auth, mobile]

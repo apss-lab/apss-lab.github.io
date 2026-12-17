@@ -6,6 +6,7 @@ authors:
 - "Binbin Xu"
 - "Soteris Demetriou"
 venue: "SafeThings '24"
+venue_full: "2024 IEEE Security and Privacy Workshops (SPW)"
 year: 2024
 type: workshop
 topics: [adv, xai, cps]

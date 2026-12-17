@@ -7,6 +7,7 @@ authors:
 - "Jian-Gang Wang"
 - "Boon Hee Soong"
 venue: "IROS '24"
+venue_full: "2024 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)"
 year: 2024
 type: conference
 topics: [adv, cps]

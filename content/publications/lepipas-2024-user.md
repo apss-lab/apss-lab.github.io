@@ -5,6 +5,7 @@ authors:
 - "Anastasia Borovykh"
 - "Soteris Demetriou"
 venue: "AsiaCCS '24"
+venue_full: "Proceedings of the 19th ACM Asia Conference on Computer and Communications Security"
 year: 2024
 type: conference
 topics: [auth, hci]

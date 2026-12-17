@@ -6,6 +6,7 @@ authors:
 - "Soteris Demetriou"
 - "Nikolaos M Avouris"
 venue: "IxD&A '13"
+venue_full: "IxD&A"
 year: 2013
 type: journal
 topics: [hci]
