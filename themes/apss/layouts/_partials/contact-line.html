@@ -1,0 +1,5 @@
+{{- /* "Please email Dr X (address) with the subject line ... and your CV." Context: the Join us page. */ -}}
+{{- $join := . -}}
+{{- with site.GetPage (printf "/people/%s" $join.Params.contact_person) -}}
+Please email <a href="{{ .Params.profile }}">Dr {{ .Title }}</a>{{ with .Params.email }} (<a href="mailto:{{ . }}">{{ . }}</a>){{ end }} with the subject line <em>“{{ $join.Params.contact_subject }}”</em> and your CV.
+{{- end -}}

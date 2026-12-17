@@ -88,6 +88,7 @@
       <h2>{{ .Params.banner_heading }}</h2>
       <p>{{ .Params.banner_text }}</p>
       <p class="strong">{{ .Params.banner_funding }}</p>
+      <p class="banner-contact">{{ partial "contact-line.html" . }}</p>
     </div>
     <a class="button button-light" href="{{ .RelPermalink }}">{{ .Params.banner_button }}</a>
   </div>

@@ -7,4 +7,5 @@ name_variants:
 - "Demetriou Soteris"
 - "Sotirios Dimitriou"
 profile: "https://profiles.imperial.ac.uk/s.demetriou"
+email: "s.demetriou@imperial.ac.uk"
 ---

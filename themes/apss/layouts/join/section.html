@@ -23,9 +23,7 @@
     <h2 id="enquiry">Still interested in joining APSS?</h2>
     <p class="muted">If you have reviewed the relevant application information and believe your research interests and background align with our work, you are welcome to submit an enquiry.</p>
     <p class="muted">Please provide a brief introduction to your academic background, research experience and research interests.</p>
-    {{- with site.GetPage (printf "/people/%s" .Params.contact_person) }}
-    <p class="callout">Please email <a href="{{ .Params.profile }}">Dr {{ .Title }}</a> with the subject line <em>“{{ $.Params.contact_subject }}”</em> and your CV.</p>
-    {{- end }}
+    <p class="callout">{{ partial "contact-line.html" . }}</p>
   </section>
 </div>
 {{ end }}
