@@ -302,6 +302,19 @@
         })(y);
       }
       tl.appendChild(yearGroup);
+      // Year slider, shown on narrow screens in place of the year labels (see site.css).
+      var slider = document.createElement('input');
+      slider.type = 'range';
+      slider.className = 'year-slider';
+      slider.min = String(Y0);
+      slider.max = String(Y1);
+      slider.step = '1';
+      slider.setAttribute('aria-label', 'Year');
+      slider.style.left = 'calc(' + tx(Y0) + '% - 11px)';
+      slider.style.width = 'calc(' + (tx(Y1) - tx(Y0)) + '% + 22px)';
+      slider.style.top = (BASE + 8) + 'px';
+      slider.addEventListener('input', function () { state.year = Number(slider.value); state.focus = -1; render(); });
+      tl.appendChild(slider);
       var listBox = document.getElementById('timeline-list');
       views.push(function () {
         threadEls.forEach(function (t) {
@@ -315,6 +328,11 @@
           d.classList.toggle('sel', i === state.focus);
         });
         yearBtns.forEach(function (b) { b.el.setAttribute('aria-pressed', b.y === state.year ? 'true' : 'false'); });
+        if (state.year) {
+          slider.value = String(state.year);
+          var n = (byYear[state.year] || []).length;
+          slider.setAttribute('aria-valuetext', state.year + ', ' + n + (n === 1 ? ' paper' : ' papers'));
+        }
         listBox.textContent = '';
         // Conference and journal papers first, then other outputs; each group by conference rank.
         var yearPubs = byYear[state.year] || [];
