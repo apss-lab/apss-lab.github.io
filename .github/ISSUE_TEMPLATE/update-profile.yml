@@ -1,0 +1,20 @@
+name: Update a profile
+description: Join the lab, change a role, graduate or update your current position.
+title: "Update profile: "
+labels: [content, people]
+body:
+  - type: input
+    id: name
+    attributes: { label: Full name, description: Exactly as it appears in your papers. }
+    validations: { required: true }
+  - type: dropdown
+    id: change
+    attributes: { label: Change, options: [New member, Role change, Graduated or left, New position (alumni), Other] }
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes: { label: Details, description: "Role, start or end date, degree, and current position for alumni." }
+    validations: { required: true }
+  - type: markdown
+    attributes:
+      value: "Photographs cannot be attached here. Send a square portrait of at least 400 × 400 pixels to an editor."

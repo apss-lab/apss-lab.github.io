@@ -1,0 +1,5 @@
+{{- $out := slice -}}
+{{- range sort (where site.RegularPages "Section" "publications") "Params.year" "desc" -}}
+{{- $out = $out | append (dict "title" .Title "authors" .Params.authors "venue" .Params.venue "year" .Params.year "type" .Params.type "topics" .Params.topics "award" (.Params.award | default "") "links" (.Params.links | default dict)) -}}
+{{- end -}}
+{{- dict "publications" $out "generated" (now.Format "2006-01-02") | jsonify (dict "indent" "  ") -}}

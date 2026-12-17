@@ -1,0 +1,13 @@
+{{- $kind := dict "conference" "inproceedings" "journal" "article" "workshop" "inproceedings" "patent" "misc" "other" "misc" -}}
+{{- range sort (where site.RegularPages "Section" "publications") "Params.year" "desc" -}}
+@{{ index $kind .Params.type }}{ {{- .File.ContentBaseName }},
+  title = { {{- .Title -}} },
+  author = { {{- replaceRE " and \\+[0-9]+ others" " and others" (delimit .Params.authors " and ") -}} },
+  {{ if eq .Params.type "journal" }}journal{{ else if in (slice "conference" "workshop") .Params.type }}booktitle{{ else }}howpublished{{ end }} = { {{- .Params.venue -}} },
+  year = { {{- .Params.year -}} },
+{{- with .Params.links }}{{ with .doi }}
+  doi = { {{- replaceRE "^https?://(dx\\.)?doi\\.org/" "" . -}} },{{ end }}{{ with .pdf }}
+  url = { {{- . -}} },{{ end }}{{ end }}
+}
+
+{{ end -}}

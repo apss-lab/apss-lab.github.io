@@ -1,0 +1,52 @@
+{{ define "main" }}
+{{- $topics := hugo.Data.topics.topics -}}
+{{- $tname := dict -}}{{- range $topics }}{{ $tname = merge $tname (dict .key .name) }}{{ end -}}
+{{- $tkind := dict -}}{{- range $topics }}{{ $tkind = merge $tkind (dict .key .kind) }}{{ end -}}
+<div class="wrap page">
+  <h1>Publications</h1>
+  <div class="filters" id="pub-filters" hidden>
+    <label class="search"><span class="sr-only">Search publications</span><input id="pub-search" type="search" placeholder="Search titles, authors and venues"></label>
+    <div class="seg" role="group" aria-label="Publication type">
+      <button type="button" data-type="" aria-pressed="true">All types</button>
+      <button type="button" data-type="conference journal" aria-pressed="false">Conference &amp; journal</button>
+      <button type="button" data-type="workshop" aria-pressed="false">Workshop</button>
+      <button type="button" data-type="patent" aria-pressed="false">Patents</button>
+      <button type="button" data-type="other" aria-pressed="false">Other</button>
+    </div>
+    <div class="chips" role="group" aria-label="Artefacts">
+      <button type="button" data-has="code" aria-pressed="false">Has code</button>
+      <button type="button" data-has="video" aria-pressed="false">Has video</button>
+      <button type="button" data-has="slides" aria-pressed="false">Has slides</button>
+      <button type="button" data-has="award" aria-pressed="false">Award</button>
+    </div>
+    <div class="chips" role="group" aria-label="Topics">
+      {{- range $topics }}
+      <button type="button" id="topic-{{ .key }}" data-topic="{{ .key }}" aria-pressed="false"><span class="swatch kind-{{ .kind }}"></span>{{ .name }}</button>
+      {{- end }}
+    </div>
+    <p class="muted small" id="pub-count" aria-live="polite"></p>
+  </div>
+  {{- $pubs := where site.RegularPages "Section" "publications" }}
+  {{- $years := slice }}{{ range $pubs }}{{ $years = $years | append .Params.year }}{{ end }}
+  {{- range sort (uniq $years) "value" "desc" }}
+  {{- $y := . }}
+  <section class="year-group" data-year="{{ $y }}">
+    <h2>{{ $y }}</h2>
+    <ol class="pub-list">
+      {{- range sort (where $pubs "Params.year" $y) "Title" }}
+      {{- $links := .Params.links | default dict }}
+      {{- $has := slice }}{{ range $k, $v := $links }}{{ $has = $has | append $k }}{{ end }}{{ if .Params.award }}{{ $has = $has | append "award" }}{{ end }}
+      <li class="pub" data-type="{{ .Params.type }}" data-topics="{{ delimit .Params.topics " " }}" data-has="{{ delimit $has " " }}">
+        <span class="pub-meta">{{ partial "type-label.html" . }}</span>
+        <span class="pub-title">{{ .Title }}</span>
+        {{ partial "authors.html" . }}
+        <span class="pub-venue">{{ with .Params.venue_full }}{{ . }} · {{ end }}<em>{{ .Params.venue }}</em></span>
+        {{ partial "pub-links.html" . }}
+        <span class="pub-topics">{{ range .Params.topics }}<span class="tag"><span class="swatch kind-{{ index $tkind . }}" aria-hidden="true"></span>{{ index $tname . }}</span>{{ end }}</span>
+      </li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+</div>
+{{ end }}

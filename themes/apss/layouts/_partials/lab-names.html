@@ -1,0 +1,9 @@
+{{- /* Returns the names (and listed variants) of everyone in content/people, used to set lab members in bold. */ -}}
+{{- $names := slice -}}
+{{- with site.GetPage "/people" -}}
+  {{- range .Pages -}}
+    {{- $names = $names | append .Title -}}
+    {{- range .Params.name_variants }}{{ $names = $names | append . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $names -}}

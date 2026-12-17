@@ -1,0 +1,56 @@
+baseURL = "https://apss.doc.ic.ac.uk/"
+languageCode = "en-gb"
+title = "APSS Research Lab"
+theme = "apss"
+disableKinds = ["taxonomy", "term", "rss"]
+enableRobotsTXT = true
+
+[params]
+  description = "Applications, Platforms and Systems Security (APSS) research group, Department of Computing, Imperial College London."
+  institution = "Imperial College London"
+  department = "Department of Computing"
+  # Shown in the footer.
+  address = "Department of Computing, Imperial College London, South Kensington Campus, London SW7 2AZ"
+
+[mediaTypes."text/x-bibtex"]
+  suffixes = ["bib"]
+
+[outputFormats.bibtex]
+  mediaType = "text/x-bibtex"
+  baseName = "index"
+  isPlainText = true
+  notAlternative = true
+
+[outputFormats.json]
+  notAlternative = true
+
+[markup.goldmark.renderer]
+  # Raw HTML in Markdown is not rendered. This keeps content files free of scripts and styles.
+  unsafe = false
+
+[menus]
+  [[menus.main]]
+    name = "Research"
+    url = "/#research"
+    weight = 10
+  [[menus.main]]
+    name = "Publications"
+    pageRef = "/publications"
+    weight = 20
+  [[menus.main]]
+    name = "People"
+    pageRef = "/people"
+    weight = 30
+  [[menus.main]]
+    name = "News"
+    url = "/#news"
+    weight = 40
+  [[menus.main]]
+    name = "Join us"
+    pageRef = "/join"
+    weight = 50
+
+[security]
+  enableInlineShortcodes = false
+  [security.funcs]
+    getenv = ["^HUGO_"]

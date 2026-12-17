@@ -1,0 +1,9 @@
+{{- $p := .page -}}
+{{- $size := .size | default 192 -}}
+{{- with $p.Resources.GetMatch "photo.*" -}}
+  {{- $img := .Fill (printf "%dx%d Top q82" $size $size) -}}
+  <img class="avatar" src="{{ $img.RelPermalink }}" alt="" width="{{ div $size 2 }}" height="{{ div $size 2 }}" loading="lazy">
+{{- else -}}
+  {{- $initials := "" -}}{{- range first 2 (split $p.Title " ") }}{{ $initials = printf "%s%s" $initials (substr . 0 1) }}{{ end -}}
+  <span class="avatar avatar-initials" aria-hidden="true">{{ $initials }}</span>
+{{- end -}}

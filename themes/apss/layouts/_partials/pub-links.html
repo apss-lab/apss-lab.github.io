@@ -1,0 +1,7 @@
+{{- $labels := dict "pdf" "PDF" "preprint" "arXiv" "code" "Code" "dataset" "Dataset" "video" "Video" "slides" "Slides" "poster" "Poster" "project" "Project" "doi" "DOI" -}}
+{{- $order := slice "pdf" "preprint" "code" "dataset" "video" "slides" "poster" "project" "doi" -}}
+{{- $links := .Params.links | default dict -}}
+<span class="pub-links">
+{{- range $k := $order }}{{ with index $links $k }}<a href="{{ . }}">{{ index $labels $k }}</a>{{ end }}{{ end -}}
+{{- with .Params.award }}<span class="award">★ {{ . }}</span>{{ end -}}
+</span>

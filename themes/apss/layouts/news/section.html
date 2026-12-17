@@ -1,0 +1,6 @@
+{{ define "main" }}
+<div class="wrap page narrow stack-sm">
+  <h1>News</h1>
+  {{- range (where site.RegularPages "Section" "news").ByDate.Reverse }}{{ partial "news-item.html" . }}{{ end }}
+</div>
+{{ end }}

@@ -1,0 +1,29 @@
+{{ define "main" }}
+<div class="wrap page narrow stack">
+  <div class="stack-sm">
+    <h1>{{ .Params.heading }}</h1>
+    <div class="lead">{{ .Content }}</div>
+  </div>
+  <section class="notice" aria-labelledby="funding">
+    <h2 id="funding"><span class="notice-icon" aria-hidden="true">!</span>Important: PhD Applications and Funding</h2>
+    <p class="strong">{{ (site.GetPage "/join").Params.banner_funding }}</p>
+    <p>Prospective students should familiarise themselves with the Department’s application procedures, available funding opportunities and eligibility requirements before contacting us.</p>
+    <div class="routes">
+      {{- range .Params.routes }}
+      <div class="route">
+        <span class="route-label">{{ .label }}</span>
+        <h3>{{ .name }}</h3>
+        {{ with .intro }}<p class="muted">{{ . }}</p>{{ end }}
+        <a href="{{ .url }}">{{ .link_text }} ↗</a>
+      </div>
+      {{- end }}
+    </div>
+  </section>
+  <section class="stack-sm" aria-labelledby="enquiry">
+    <h2 id="enquiry">Still interested in joining APSS?</h2>
+    <p class="muted">If you have reviewed the relevant application information and believe your research interests and background align with our work, you are welcome to submit an enquiry.</p>
+    <p class="muted">Please provide a brief introduction to your academic background, research experience and research interests.</p>
+    <p class="callout">{{ partial "contact-line.html" . }}</p>
+  </section>
+</div>
+{{ end }}
