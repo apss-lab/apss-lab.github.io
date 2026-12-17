@@ -2,7 +2,7 @@
 title: Join us
 heading: Contact APSS
 banner_heading: "Interested in joining APSS?"
-banner_text: "We welcome enquiries from exceptional prospective PhD students with a strong research track record and interests aligned with our work in security, privacy and trustworthy AI, and the security of modern computing platforms and systems."
+banner_text: "We welcome enquiries from exceptional prospective PhD students with a strong research track record and interests aligned with our work in security, privacy and trustworthy AI."
 banner_funding: "PhD admissions and funding are administered through Imperial College London’s Department of Computing, rather than directly by APSS."
 banner_button: "Contact us about research opportunities →"
 routes:
